@@ -1,0 +1,309 @@
+.love-world {
+  position: relative;
+  isolation: isolate;
+  width: 100%;
+  height: 100dvh;
+  min-height: 100svh;
+  overflow: hidden;
+  color: #fff3ef;
+  background:
+    radial-gradient(ellipse at 50% 43%, rgba(101, 28, 62, 0.24), transparent 44%),
+    radial-gradient(ellipse at 9% 92%, rgba(30, 82, 70, 0.16), transparent 38%),
+    linear-gradient(155deg, #100a13 0%, #160b16 48%, #090a11 100%);
+  transition: background 1.2s ease;
+}
+
+.love-world.is-inside {
+  background:
+    radial-gradient(ellipse at 52% 47%, rgba(103, 37, 76, 0.25), transparent 48%),
+    radial-gradient(ellipse at 7% 90%, rgba(30, 82, 70, 0.18), transparent 40%),
+    #090a11;
+}
+
+.ambient-grid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  opacity: 0.2;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(220, 159, 173, 0.11) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(220, 159, 173, 0.11) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 50% 56%, #000 4%, transparent 76%);
+  transform: perspective(680px) rotateX(58deg) scale(1.7) translateY(28%);
+  transform-origin: bottom;
+}
+
+.ambient-orb {
+  position: absolute;
+  z-index: 0;
+  width: 38vw;
+  height: 38vw;
+  max-width: 440px;
+  max-height: 440px;
+  border-radius: 50%;
+  filter: blur(105px);
+  opacity: 0.13;
+  pointer-events: none;
+  animation: ambient-breathe 10s ease-in-out infinite;
+}
+
+.orb-pink {
+  top: 24%;
+  left: 28%;
+  background: #e64983;
+}
+
+.orb-gold {
+  right: 4%;
+  bottom: -16%;
+  background: #d7a45e;
+  animation-delay: -5s;
+}
+
+.love-field {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}
+
+.love-world.is-inside .love-field {
+  opacity: 0.38;
+}
+
+.love-mark {
+  position: absolute;
+  display: block;
+  opacity: 0;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.love-mark svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.love-mark svg circle {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+}
+
+.love-mark.is-solid svg path {
+  fill: currentColor;
+}
+
+.love-mark.is-line svg path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.35;
+  stroke-linejoin: round;
+}
+
+.love-mark.is-glass svg path {
+  fill: color-mix(in srgb, currentColor 30%, transparent);
+  stroke: currentColor;
+  stroke-width: 1.1;
+  stroke-linejoin: round;
+}
+
+.tone-rose {
+  color: #ff8eae;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 120, 160, 0.7))
+    drop-shadow(0 0 16px rgba(255, 142, 174, 0.35));
+}
+
+.tone-gold {
+  color: #ffd39a;
+  filter:
+    drop-shadow(0 0 6px rgba(255, 209, 138, 0.75))
+    drop-shadow(0 0 18px rgba(255, 186, 120, 0.32));
+}
+
+.tone-blush {
+  color: #ffe7ee;
+  filter: drop-shadow(0 0 8px rgba(255, 210, 220, 0.55));
+}
+
+.tone-lilac {
+  color: #f0c8ff;
+  filter: drop-shadow(0 0 8px rgba(224, 176, 255, 0.45));
+}
+
+.love-mark.is-rise {
+  bottom: -14%;
+  animation-name: love-rise;
+}
+
+.love-mark.is-linger {
+  animation-name: love-linger;
+  animation-timing-function: ease-in-out;
+}
+
+.flower-stage {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+}
+
+.flower-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.scene-loading {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(255, 190, 202, 0.24);
+  border-top-color: #ff9bb2;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: spin 900ms linear infinite;
+}
+
+.scene-fallback {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: min(84vw, 360px);
+  color: #f0c7ca;
+  font-family: var(--serif);
+  font-size: 18px;
+  text-align: center;
+  transform: translate(-50%, -50%);
+}
+
+.inside-world {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 650ms ease 300ms;
+}
+
+.inside-world.is-visible {
+  opacity: 1;
+  pointer-events: none;
+}
+
+.close-button {
+  position: absolute;
+  top: max(18px, env(safe-area-inset-top));
+  right: max(18px, env(safe-area-inset-right));
+  display: grid;
+  width: 42px;
+  height: 42px;
+  place-items: center;
+  border: 1px solid rgba(255, 220, 216, 0.3);
+  border-radius: 50%;
+  color: #fff0ec;
+  background: rgba(26, 13, 23, 0.48);
+  backdrop-filter: blur(14px);
+  cursor: pointer;
+  pointer-events: auto;
+  transition:
+    color 220ms ease,
+    border-color 220ms ease,
+    background 220ms ease,
+    transform 220ms ease;
+}
+
+.close-button:hover {
+  color: #ffd18a;
+  border-color: rgba(255, 209, 138, 0.75);
+  background: rgba(67, 33, 47, 0.76);
+  transform: rotate(90deg);
+}
+
+.love-signature {
+  position: absolute;
+  z-index: 3;
+  right: 16px;
+  bottom: max(17px, env(safe-area-inset-bottom));
+  left: 16px;
+  color: rgba(249, 224, 218, 0.83);
+  font-family: var(--serif);
+  font-size: clamp(14px, 2.2vw, 18px);
+  font-style: italic;
+  letter-spacing: 0.025em;
+  text-align: center;
+  text-shadow: 0 2px 18px rgba(8, 6, 12, 0.85);
+  pointer-events: none;
+}
+
+.love-signature span {
+  color: #ff9bb2;
+  font-weight: 500;
+  text-shadow: 0 0 18px rgba(255, 115, 150, 0.55);
+}
+
+@keyframes ambient-breathe {
+  0%, 100% { transform: scale(0.94); opacity: 0.09; }
+  50% { transform: scale(1.08); opacity: 0.16; }
+}
+
+@keyframes love-rise {
+  0% {
+    transform: translate3d(0, 10vh, 0) rotate(var(--tilt));
+    opacity: 0;
+  }
+  12% { opacity: var(--glow); }
+  55% { transform: translate3d(var(--sway), -52vh, 0) rotate(calc(var(--tilt) + 16deg)); }
+  88% { opacity: var(--glow); }
+  100% {
+    transform: translate3d(calc(var(--sway) * -0.45), -118vh, 0) rotate(calc(var(--tilt) + 32deg));
+    opacity: 0;
+  }
+}
+
+@keyframes love-linger {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) rotate(var(--tilt)) scale(1);
+    opacity: calc(var(--glow) * 0.72);
+  }
+  50% {
+    transform: translate3d(var(--sway), -14px, 0) rotate(calc(var(--tilt) + 8deg)) scale(1.06);
+    opacity: var(--glow);
+  }
+}
+
+@keyframes spin {
+  to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@media (max-width: 600px) {
+  .close-button {
+    top: max(14px, env(safe-area-inset-top));
+    right: max(14px, env(safe-area-inset-right));
+    width: 38px;
+    height: 38px;
+  }
+
+  .love-signature {
+    bottom: max(14px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
